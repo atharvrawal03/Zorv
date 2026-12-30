@@ -50,6 +50,26 @@ Edit `~/.cursor/mcp.json` to use the server in every project, or `.cursor/mcp.js
 }
 ```
 
+### Visual Studio Code
+
+VS Code supports MCP servers through GitHub Copilot. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`), run **Chat: Open Customizations**, and select **MCP Servers**.
+
+For a workspace-level configuration, create `.mcp.json` in the workspace root:
+
+```json
+{
+  "mcpServers": {
+    "zorv": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/zorv/packages/mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+Replace `/absolute/path/to/zorv` with the full path to your Zorv clone. If the file already contains an `mcpServers` section, add only the `zorv` entry.
+
 ## Tools
 
 | Tool | Parameters | Returned text |
